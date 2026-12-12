@@ -133,7 +133,17 @@ fun GamesScreen(modifier: Modifier, credits: Int, result: String, onPlay: (Strin
     }
 }
 
-@Composable
+@ComposableModifier.fillMaxWidth()
+    .background(
+        Brush.horizontalGradient(
+            listOf(
+                Color(0xFF23040A),
+                Color(0xFF5A0B18),
+                Color(0xFF23040A)
+            )
+        )
+    )
+    .padding(16.dp),
 fun GameCard(title: String, desc: String, button: String, onClick: () -> Unit, enabled: Boolean = true) {
     Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(18.dp)) {
         Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
