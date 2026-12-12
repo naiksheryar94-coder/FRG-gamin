@@ -23,7 +23,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.random.Random
 
 private val Bg = Color(0xFF160307)
 private val Panel = Color(0xFF310812)
@@ -52,10 +51,17 @@ private fun FRGApp() {
     var reels by remember { mutableStateOf(List(20) { symbols.random() }) }
     var history by remember { mutableStateOf(listOf("Welcome bonus · +1,000 demo credits")) }
 
-    MaterialTheme(colorScheme = darkColorScheme(
-        primary = Gold, secondary = Gold2, background = Bg, surface = Panel,
-        onPrimary = Bg, onBackground = Cream, onSurface = Cream
-    )) {
+    MaterialTheme(
+        colorScheme = darkColorScheme(
+            primary = Gold,
+            secondary = Gold2,
+            background = Bg,
+            surface = Panel,
+            onPrimary = Bg,
+            onBackground = Cream,
+            onSurface = Cream
+        )
+    ) {
         Scaffold(
             containerColor = Bg,
             bottomBar = {
@@ -73,8 +79,10 @@ private fun FRGApp() {
                             icon = { Icon(icon, contentDescription = label) },
                             label = { Text(label, fontSize = 10.sp) },
                             colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = Gold, selectedTextColor = Gold,
-                                indicatorColor = Panel2, unselectedIconColor = Color.LightGray,
+                                selectedIconColor = Gold,
+                                selectedTextColor = Gold,
+                                indicatorColor = Panel2,
+                                unselectedIconColor = Color.LightGray,
                                 unselectedTextColor = Color.LightGray
                             )
                         )
@@ -101,24 +109,51 @@ private fun FRGApp() {
                                 else -> 0
                             }
                             credits = credits - bet + win
-                            result = if (win > 0) "Nice spin! You won $win demo credits." else "No win this spin. Try again!"
-                            history = listOf("Kraken spin · ${if (win > 0) "+$win" else "-$bet"} demo credits") + history
+                            result = if (win > 0) {
+                                "Nice spin! You won $win demo credits."
+                            } else {
+                                "No win this spin. Try again!"
+                            }
+                            history = listOf(
+                                "Kraken spin · ${if (win > 0) "+$win" else "-$bet"} demo credits"
+                            ) + history
                         }
                     },
                     onBack = { page = "Home" },
                     onWallet = { page = "Wallet" }
                 )
+
                 "Wallet" -> WalletPage(Modifier.padding(padding), credits, history)
-                "Ranking" -> SimplePage(Modifier.padding(padding), "FRG Ranking", "🏆", "Demo leaderboard\n\n1. OceanKing · 8,450 pts\n2. GoldPlayer · 7,920 pts\n3. FRG Guest · ${credits} pts")
-                "Rewards" -> RewardsPage(Modifier.padding(padding), onClaim = {
-                    credits += 100
-                    history = listOf("Daily demo reward · +100 credits") + history
-                    result = "100 demo credits added!"
-                })
-                "VIP" -> SimplePage(Modifier.padding(padding), "FRG VIP", "👑", "VIP levels are visual demo features.\n\nKeep playing with virtual credits to explore the app.")
+
+                "Ranking" -> SimplePage(
+                    Modifier.padding(padding),
+                    "FRG Ranking",
+                    "🏆",
+                    "Demo leaderboard\n\n1. OceanKing · 8,450 pts\n2. GoldPlayer · 7,920 pts\n3. FRG Guest · ${credits} pts"
+                )
+
+                "Rewards" -> RewardsPage(
+                    Modifier.padding(padding),
+                    onClaim = {
+                        credits += 100
+                        history = listOf("Daily demo reward · +100 credits") + history
+                        result = "100 demo credits added!"
+                    }
+                )
+
+                "VIP" -> SimplePage(
+                    Modifier.padding(padding),
+                    "FRG VIP",
+                    "👑",
+                    "VIP levels are visual demo features.\n\nKeep playing with virtual credits to explore the app."
+                )
+
                 else -> HomePage(
-                    Modifier.padding(padding), credits, result,
-                    onPlay = { page = "Game" }, onWallet = { page = "Wallet" },
+                    Modifier.padding(padding),
+                    credits,
+                    result,
+                    onPlay = { page = "Game" },
+                    onWallet = { page = "Wallet" },
                     onRewards = { page = "Rewards" }
                 )
             }
@@ -128,70 +163,181 @@ private fun FRGApp() {
 
 @Composable
 private fun HomePage(
-    modifier: Modifier, credits: Int, result: String,
-    onPlay: () -> Unit, onWallet: () -> Unit, onRewards: () -> Unit
+    modifier: Modifier,
+    credits: Int,
+    result: String,
+    onPlay: () -> Unit,
+    onWallet: () -> Unit,
+    onRewards: () -> Unit
 ) {
-    LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 18.dp)) {
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        contentPadding = PaddingValues(bottom = 18.dp)
+    ) {
         item {
             Row(
-                Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFF23040A), Color(0xFF5A0B18), Color(0xFF23040A))).padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(
+                                Color(0xFF23040A),
+                                Color(0xFF5A0B18),
+                                Color(0xFF23040A)
+                            )
+                        )
+                    )
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text("♠  FRG", color = Gold, fontSize = 25.sp, fontWeight = FontWeight.Black)
+                Text(
+                    "♠  FRG",
+                    color = Gold,
+                    fontSize = 25.sp,
+                    fontWeight = FontWeight.Black
+                )
                 Text("🎁     🎧     ✉", color = Gold, fontSize = 21.sp)
             }
         }
+
         item {
             Box(
-                Modifier.fillMaxWidth().padding(12.dp).height(160.dp)
-                    .background(Brush.linearGradient(listOf(Color(0xFF7C111D), Color(0xFF21040A), Color(0xFF9B4A0C))), RoundedCornerShape(18.dp))
-                    .border(1.dp, Gold2, RoundedCornerShape(18.dp)).clickable { onPlay() },
+                Modifier
+                    .fillMaxWidth()
+                    .padding(12.dp)
+                    .height(160.dp)
+                    .background(
+                        Brush.linearGradient(
+                            listOf(
+                                Color(0xFF7C111D),
+                                Color(0xFF21040A),
+                                Color(0xFF9B4A0C)
+                            )
+                        ),
+                        RoundedCornerShape(18.dp)
+                    )
+                    .border(1.dp, Gold2, RoundedCornerShape(18.dp))
+                    .clickable { onPlay() },
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text("FRG", color = Gold, fontSize = 38.sp, fontWeight = FontWeight.Black)
                     Text("PLAY • EXPLORE • ENJOY", color = Cream, letterSpacing = 3.sp)
-                    Text("🌊  ENTER THE OCEAN  🌊", color = Gold, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
+                    Text(
+                        "🌊  ENTER THE OCEAN  🌊",
+                        color = Gold,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
                 }
             }
         }
+
         item {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                GoldCard("DEMO BALANCE", "₹${credits}", Modifier.weight(1f), onWallet)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                GoldCard("DEMO BALANCE", "₹$credits", Modifier.weight(1f), onWallet)
                 GoldCard("DAILY REWARD", "Claim +100", Modifier.weight(1f), onRewards)
             }
         }
-        item { Text("  🔥  FEATURED GAMES", color = Gold, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 20.dp, bottom = 10.dp)) }
+
+        item {
+            Text(
+                "  🔥  FEATURED GAMES",
+                color = Gold,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.ExtraBold,
+                modifier = Modifier.padding(top = 20.dp, bottom = 10.dp)
+            )
+        }
+
         item {
             Box(
-                Modifier.fillMaxWidth().padding(horizontal = 12.dp).height(145.dp)
-                    .background(Brush.linearGradient(listOf(Color(0xFF005B69), Color(0xFF071D46), Color(0xFF003F3B))), RoundedCornerShape(16.dp))
-                    .border(1.dp, Color(0xFF39D8E9), RoundedCornerShape(16.dp)).clickable { onPlay() },
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp)
+                    .height(145.dp)
+                    .background(
+                        Brush.linearGradient(
+                            listOf(
+                                Color(0xFF005B69),
+                                Color(0xFF071D46),
+                                Color(0xFF003F3B)
+                            )
+                        ),
+                        RoundedCornerShape(16.dp)
+                    )
+                    .border(1.dp, Color(0xFF39D8E9), RoundedCornerShape(16.dp))
+                    .clickable { onPlay() },
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text("🐙  POWER OF THE KRAKEN  🐙", color = Color.Cyan, fontSize = 18.sp, fontWeight = FontWeight.Black)
+                    Text(
+                        "🐙  POWER OF THE KRAKEN  🐙",
+                        color = Color.Cyan,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Black
+                    )
                     Text("OCEAN SLOT • VIRTUAL CREDITS", color = Cream, fontSize = 11.sp)
-                    Text("▶  PLAY DEMO", color = Gold, fontSize = 20.sp, fontWeight = FontWeight.Black, modifier = Modifier.padding(top = 12.dp))
+                    Text(
+                        "▶  PLAY DEMO",
+                        color = Gold,
+                        fontSize = 20.sp,
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.padding(top = 12.dp)
+                    )
                 }
             }
         }
-        item { Text("  GAME CATEGORIES", color = Gold, fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 18.dp, bottom = 8.dp)) }
-        items(listOf("🎰  SLOTS", "🐟  FISHING", "💥  CRASH", "🎯  IN & OUT", "🎁  REWARDS CENTER", "🔥  HOT GAMES")) { item ->
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).background(Panel, RoundedCornerShape(10.dp)).clickable { onPlay() }.padding(14.dp)) {
-                Text(item, color = Cream, fontWeight = FontWeight.Bold)
+
+        item {
+            Text(
+                "  GAME CATEGORIES",
+                color = Gold,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 18.dp, bottom = 8.dp)
+            )
+        }
+
+        items(listOf("🎰  SLOTS", "🐟  FISHING", "💥  CRASH", "🎯  IN & OUT", "🎁  REWARDS CENTER", "🔥  HOT GAMES")) { game ->
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+                    .background(Panel, RoundedCornerShape(10.dp))
+                    .clickable { onPlay() }
+                    .padding(14.dp)
+            ) {
+                Text(game, color = Cream, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.weight(1f))
                 Text("OPEN  ›", color = Gold)
             }
         }
-        item { Text(result, color = Gold, modifier = Modifier.padding(16.dp), fontSize = 12.sp) }
+
+        item {
+            Text(result, color = Gold, modifier = Modifier.padding(16.dp), fontSize = 12.sp)
+        }
         item { DemoNotice() }
     }
 }
 
 @Composable
 private fun GoldCard(title: String, value: String, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.background(Brush.verticalGradient(listOf(Color(0xFFFFE39A), Color(0xFFC58A32))), RoundedCornerShape(12.dp)).clickable { onClick() }.padding(14.dp)) {
+    Column(
+        modifier
+            .background(
+                Brush.verticalGradient(listOf(Color(0xFFFFE39A), Color(0xFFC58A32))),
+                RoundedCornerShape(12.dp)
+            )
+            .clickable { onClick() }
+            .padding(14.dp)
+    ) {
         Text(title, color = Color(0xFF5C2808), fontSize = 10.sp, fontWeight = FontWeight.Bold)
         Text(value, color = Color(0xFF4C1B06), fontSize = 20.sp, fontWeight = FontWeight.Black)
     }
@@ -199,55 +345,135 @@ private fun GoldCard(title: String, value: String, modifier: Modifier, onClick: 
 
 @Composable
 private fun KrakenGame(
-    modifier: Modifier, credits: Int, bet: Int, reels: List<String>, result: String,
-    onBet: (Int) -> Unit, onSpin: () -> Unit, onBack: () -> Unit, onWallet: () -> Unit
+    modifier: Modifier,
+    credits: Int,
+    bet: Int,
+    reels: List<String>,
+    result: String,
+    onBet: (Int) -> Unit,
+    onSpin: () -> Unit,
+    onBack: () -> Unit,
+    onWallet: () -> Unit
 ) {
-    Column(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF003E59), Color(0xFF061A3D), Bg)))) {
-        Row(Modifier.fillMaxWidth().background(Color(0xFF1D050A)).padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    Column(
+        modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(Color(0xFF003E59), Color(0xFF061A3D), Bg)
+                )
+            )
+    ) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .background(Color(0xFF1D050A))
+                .padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text("‹", color = Gold, fontSize = 32.sp, modifier = Modifier.clickable { onBack() })
             Spacer(Modifier.weight(1f))
             Text("POWER OF THE KRAKEN", color = Cream, fontWeight = FontWeight.Bold)
             Spacer(Modifier.weight(1f))
             Text("₹$credits", color = Gold, modifier = Modifier.clickable { onWallet() })
         }
-        Column(Modifier.weight(1f).fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.SpaceEvenly) {
+
+        Column(
+            Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .padding(12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.SpaceEvenly
+        ) {
             Text("🌊  UNDER THE DEEP  🌊", color = Color.Cyan, fontSize = 14.sp, fontWeight = FontWeight.Bold)
             Text("🐙", fontSize = 74.sp)
-            Text("POWER OF THE KRAKEN", color = Gold, fontSize = 24.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
+            Text(
+                "POWER OF THE KRAKEN",
+                color = Gold,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Black,
+                textAlign = TextAlign.Center
+            )
+
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 Prize("GRAND", "50")
                 Prize("MAJOR", "52")
                 Prize("MINI", "48")
             }
-            Column(Modifier.fillMaxWidth().background(Color(0xFF090B37), RoundedCornerShape(12.dp)).border(2.dp, Color(0xFF19BEEA), RoundedCornerShape(12.dp)).padding(8.dp)) {
+
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF090B37), RoundedCornerShape(12.dp))
+                    .border(2.dp, Color(0xFF19BEEA), RoundedCornerShape(12.dp))
+                    .padding(8.dp)
+            ) {
                 for (row in 0..3) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                         for (col in 0..4) {
-                            Box(Modifier.weight(1f).padding(3.dp).height(58.dp).background(Color(0xFF15144E), RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
+                            Box(
+                                Modifier
+                                    .weight(1f)
+                                    .padding(3.dp)
+                                    .height(58.dp)
+                                    .background(Color(0xFF15144E), RoundedCornerShape(6.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
                                 Text(reels[row * 5 + col], fontSize = 28.sp)
                             }
                         }
                     }
                 }
             }
+
             Text(result, color = Gold, fontSize = 12.sp, textAlign = TextAlign.Center)
             Text("TOTAL BET  ₹$bet", color = Cream, fontWeight = FontWeight.Bold)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceEvenly) {
+
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
                 RoundButton("−", { onBet(-1) }, Color(0xFF7B168F))
                 RoundButton("+", { onBet(1) }, Color(0xFF7B168F))
                 RoundButton("MAX", { onBet(95) }, Gold2)
-                Button(onClick = onSpin, colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6EDB39), contentColor = Color(0xFF12320A)), shape = RoundedCornerShape(28.dp)) {
-                    Text("SPIN", fontSize = 23.sp, fontWeight = FontWeight.Black, modifier = Modifier.padding(horizontal = 24.dp, vertical = 5.dp))
+                Button(
+                    onClick = onSpin,
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = Color(0xFF6EDB39),
+                        contentColor = Color(0xFF12320A)
+                    ),
+                    shape = RoundedCornerShape(28.dp)
+                ) {
+                    Text(
+                        "SPIN",
+                        fontSize = 23.sp,
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 5.dp)
+                    )
                 }
             }
         }
-        Text("DEMO GAME • VIRTUAL CREDITS ONLY", color = Color.LightGray, fontSize = 10.sp, modifier = Modifier.align(Alignment.CenterHorizontally).padding(8.dp))
+
+        Text(
+            "DEMO GAME • VIRTUAL CREDITS ONLY",
+            color = Color.LightGray,
+            fontSize = 10.sp,
+            modifier = Modifier.align(Alignment.CenterHorizontally).padding(8.dp)
+        )
     }
 }
 
 @Composable
 private fun Prize(label: String, value: String) {
-    Column(Modifier.background(Color(0xFF5C0718), RoundedCornerShape(8.dp)).border(1.dp, Gold2, RoundedCornerShape(8.dp)).padding(horizontal = 13.dp, vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        Modifier
+            .background(Color(0xFF5C0718), RoundedCornerShape(8.dp))
+            .border(1.dp, Gold2, RoundedCornerShape(8.dp))
+            .padding(horizontal = 13.dp, vertical = 6.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
         Text(label, color = Gold, fontSize = 10.sp, fontWeight = FontWeight.Bold)
         Text(value, color = Cream, fontWeight = FontWeight.Black)
     }
@@ -255,18 +481,38 @@ private fun Prize(label: String, value: String) {
 
 @Composable
 private fun RoundButton(text: String, onClick: () -> Unit, color: Color) {
-    Button(onClick = onClick, colors = ButtonDefaults.buttonColors(containerColor = color), contentPadding = PaddingValues(horizontal = 15.dp, vertical = 8.dp)) {
+    Button(
+        onClick = onClick,
+        colors = ButtonDefaults.buttonColors(containerColor = color),
+        contentPadding = PaddingValues(horizontal = 15.dp, vertical = 8.dp)
+    ) {
         Text(text, fontWeight = FontWeight.Black)
     }
 }
 
 @Composable
 private fun WalletPage(modifier: Modifier, credits: Int, history: List<String>) {
-    LazyColumn(modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        item { Text("FRG WALLET", color = Gold, fontSize = 27.sp, fontWeight = FontWeight.Black) }
+    LazyColumn(
+        modifier = modifier.fillMaxSize().padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
         item {
-            Box(Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFFFFE59B), Color(0xFFC78A36))), RoundedCornerShape(12.dp)).padding(22.dp)) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+            Text("FRG WALLET", color = Gold, fontSize = 27.sp, fontWeight = FontWeight.Black)
+        }
+        item {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .background(
+                        Brush.horizontalGradient(listOf(Color(0xFFFFE59B), Color(0xFFC78A36))),
+                        RoundedCornerShape(12.dp)
+                    )
+                    .padding(22.dp)
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text("DEMO CREDIT BALANCE", color = Color(0xFF542307))
                     Text("₹$credits", color = Color(0xFF542307), fontSize = 34.sp, fontWeight = FontWeight.Black)
                     Text("Virtual points only · No cash value", color = Color(0xFF542307), fontSize = 11.sp)
@@ -275,50 +521,4 @@ private fun WalletPage(modifier: Modifier, credits: Int, history: List<String>) 
         }
         item { Text("WALLET SERVICES", color = Gold, fontWeight = FontWeight.Bold) }
         item { WalletAction("＋  Add demo credits", "Use Rewards to claim free virtual credits") }
-        item { WalletAction("▣  Demo transaction history", "No real bank account or payment connection") }
-        item { Text("RECENT ACTIVITY", color = Gold, fontWeight = FontWeight.Bold) }
-        items(history) { Text("•  $it", color = Cream, modifier = Modifier.fillMaxWidth().background(Panel, RoundedCornerShape(8.dp)).padding(12.dp)) }
-        item { DemoNotice() }
-    }
-}
-
-@Composable
-private fun WalletAction(title: String, subtitle: String) {
-    Column(Modifier.fillMaxWidth().background(Panel2, RoundedCornerShape(10.dp)).padding(14.dp)) {
-        Text(title, color = Gold, fontWeight = FontWeight.Bold)
-        Text(subtitle, color = Cream, fontSize = 12.sp)
-    }
-}
-
-@Composable
-private fun RewardsPage(modifier: Modifier, onClaim: () -> Unit) {
-    Column(modifier.fillMaxSize().padding(18.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        Text("REWARDS CENTER", color = Gold, fontSize = 26.sp, fontWeight = FontWeight.Black)
-        Text("🎁", fontSize = 70.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
-        Text("Daily demo reward", color = Cream, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-        Text("Claim 100 free virtual credits. These credits cannot be bought, transferred or redeemed.", color = Color.LightGray)
-        Button(onClick = onClaim, colors = ButtonDefaults.buttonColors(containerColor = Red), modifier = Modifier.fillMaxWidth()) {
-            Text("CLAIM 100 DEMO CREDITS", color = Cream, fontWeight = FontWeight.Bold)
-        }
-        DemoNotice()
-    }
-}
-
-@Composable
-private fun SimplePage(modifier: Modifier, title: String, emoji: String, description: String) {
-    Column(modifier.fillMaxSize().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(18.dp)) {
-        Text(title, color = Gold, fontSize = 26.sp, fontWeight = FontWeight.Black)
-        Text(emoji, fontSize = 76.sp)
-        Text(description, color = Cream, textAlign = TextAlign.Center, lineHeight = 25.sp)
-        DemoNotice()
-    }
-}
-
-@Composable
-private fun DemoNotice() {
-    Row(Modifier.fillMaxWidth().padding(12.dp).background(Color(0xFF3C2812), RoundedCornerShape(10.dp)).padding(12.dp), verticalAlignment = Alignment.Top) {
-        Icon(Icons.Default.Info, contentDescription = null, tint = Gold)
-        Spacer(Modifier.width(8.dp))
-        Text("FRG DEMO: All balances and game outcomes are fictional virtual credits. No deposits, withdrawals, cash prizes or bank connections.", color = Cream, fontSize = 11.sp)
-    }
-}
+        item { WalletAction("▣  Demo transaction history", "No real bank account or payment connection")
