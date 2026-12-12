@@ -1,0 +1,8 @@
+.gradle/
+.idea/
+local.properties
+build/
+**/build/
+google-services.json
+node_modules/
+.firebase/
